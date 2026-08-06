@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wafa Alhamra - Portafolio / CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --accent-solid: #6366f1;
+            --tag-bg: rgba(99, 102, 241, 0.15);
+            --tag-text: #818cf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: transparent;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        /* 1. Header - Grid */
+        .header-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            text-align: center;
+            background: transparent;
+            border: none;
+            backdrop-filter: none;
+            box-shadow: none;
+            padding: 1rem 0;
+        }
+
+        .header-section:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .profile-img-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-color);
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-info p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* 2. Sobre mí - Grid */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* 3. Habilidades - Flexbox */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--accent-solid);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* 4. Experiencia / Proyectos - Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .card-date {
+            font-size: 0.9rem;
+            color: var(--accent-solid);
+            margin-bottom: 1rem;
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        .card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* 5. Contacto - Flexbox */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: var(--tag-bg);
+            border-color: rgba(99, 102, 241, 0.4);
+            color: var(--accent-solid);
+            transform: translateX(5px);
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Media Queries (Mobile-First Desktop Enhancement) */
+        @media (min-width: 768px) {
+            body {
+                padding: 4rem 2rem;
+            }
+
+            .header-section {
+                grid-template-columns: auto 1fr;
+                text-align: left;
+                gap: 2.5rem;
+            }
+
+            .profile-img-container {
+                margin: 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+            
+            .contact-link {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header (Grid) -->
+        <header class="header-section">
+            <div class="profile-img-container">
+                <img src="foto.png" alt="Wafa Alhamra" class="profile-img">
+            </div>
+            <div class="header-info">
+                <h1>Wafa Alhamra</h1>
+                <p>Estudiante de Ingeniería en Computación | UJAP</p>
+            </div>
+        </header>
+
+        <!-- Sobre mí (Grid) -->
+        <section class="about-section">
+            <h2>Sobre mí</h2>
+            <p>
+                Soy una persona proactiva, responsable y con gran disposición para aprender y adaptarme a nuevos desafíos. 
+                Me destaco por mi ética de trabajo, capacidad de trabajo en equipo y fuerte compromiso con las metas.
+                Busco una oportunidad para aportar valor y desarrollarme en un entorno laboral que me permita adquirir experiencia en mi área de estudio.
+            </p>
+        </section>
+
+        <!-- Habilidades (Flexbox) -->
+        <section>
+            <h2>Habilidades</h2>
+            <div class="skills-container">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Estructura de Datos</span>
+                <span class="skill-tag">Linux</span>
+                <span class="skill-tag">Windows</span>
+                <span class="skill-tag">macOS</span>
+                <span class="skill-tag">Ingeniería de Software</span>
+                <span class="skill-tag">Patrones de Diseño</span>
+                <span class="skill-tag">MS Office</span>
+            </div>
+        </section>
+
+        <!-- Experiencia / Proyectos (Grid) -->
+        <section>
+            <h2>Experiencia y Proyectos</h2>
+            <div class="projects-grid">
+                <article class="card">
+                    <h3>Página Web e Interfaz Gráfica</h3>
+                    <span class="card-date">2024 - Actualidad</span>
+                    <p>Desarrollo de página web, interfaz gráfica de una aplicación y creación de juego en etapa beta para Estudio Creativo Grumade.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Base de Datos de Clientes</h3>
+                    <span class="card-date">2024 - Actualidad</span>
+                    <p>Diseño e implementación de base de datos para la gestión de clientes en Estudio Creativo Grumade.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Atención al Cliente</h3>
+                    <span class="card-date">2026 - Actualidad</span>
+                    <p>Atención al cliente en barra en Panadería Café San José de Tarbes C.A.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Formación Académica</h3>
+                    <span class="card-date">2026 - Actualidad</span>
+                    <p>Ingeniería en Computación en la Universidad José Antonio Páez (UJAP). Bachiller en Ciencias (Colegio Rómulo Gallegos, 2023).</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contacto (Flexbox) -->
+        <section>
+            <h2>Contacto</h2>
+            <div class="contact-container">
+                <a href="mailto:alhamrawafa@gmail.com?subject=Contacto%20desde%20Portafolio&body=Hola%20Wafa," class="contact-link">
+                    <span class="icon">✉️</span> Correo
+                </a>
+                <a href="https://wa.me/584125006377" target="_blank" class="contact-link">
+                    <span class="icon">📱</span> WhatsApp
+                </a>
+                <a href="https://github.com/Wafa2808" target="_blank" class="contact-link">
+                    <span class="icon">🐙</span> GitHub
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
